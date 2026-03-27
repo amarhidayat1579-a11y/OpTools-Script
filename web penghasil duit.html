@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMBA HUB - PREMIUM KEY</title>
+    <style>
+        body { background: #050505; color: #00ff7f; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: #111; padding: 30px; border-radius: 20px; border: 2px solid #00ff7f; text-align: center; width: 320px; box-shadow: 0 0 30px rgba(0, 255, 127, 0.3); }
+        h1 { font-size: 20px; letter-spacing: 3px; margin-bottom: 5px; color: #fff; }
+        p { font-size: 12px; color: #888; margin-bottom: 20px; }
+        .step-btn { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 14px; text-transform: uppercase; }
+        .active { background: linear-gradient(45deg, #00ff7f, #00cc66); color: #000; box-shadow: 0 4px 15px rgba(0, 255, 127, 0.4); }
+        .disabled { background: #222; color: #555; cursor: not-allowed; }
+        #key-display { display: none; margin-top: 20px; padding: 15px; background: #000; border: 1px dashed #00ff7f; border-radius: 8px; }
+        .key-text { color: #fff; font-family: monospace; font-size: 13px; word-break: break-all; margin-bottom: 10px; display: block; }
+        .status-text { font-size: 11px; color: #ff4444; font-weight: bold; margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AMBA HUB</h1>
+        <p>Complete steps to unlock key</p>
+        
+        <button id="btn1" class="step-btn active" onclick="goStep(1, 25, 'LINK_LINKVERTISE_1_LU')">UNLOCK STEP 1 (25s)</button>
+        <span id="stat1" class="status-text">LOCKED</span>
+
+        <button id="btn2" class="step-btn disabled">UNLOCK STEP 2 (45s)</button>
+        <span id="stat2" class="status-text">LOCKED</span>
+
+        <hr style="border: 0.5px solid #333; margin: 20px 0;">
+        <button id="getbtn" class="step-btn disabled">SHOW MY KEY 🤑</button>
+
+        <div id="key-display">
+            <span style="color:#00ff7f; font-size:10px;">YOUR KEY FOR TODAY:</span>
+            <span class="key-text" id="final-key">GENERATING...</span>
+            <button class="step-btn active" style="padding:8px;" onclick="copyKey()">COPY & PLAY</button>
+        </div>
+    </div>
+
+    <script>
+        const SALT = "AMBA_GANTENG_2026"; 
+
+        function generateSecret(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0; 
+            }
+            return Math.abs(hash).toString(36).toUpperCase() + "X" + (hash * 2).toString(36).toUpperCase();
+        }
+
+        function goStep(num, sec, adLink) {
+            window.open(adLink, "_blank"); 
+            let btn = document.getElementById('btn' + num);
+            let stat = document.getElementById('stat' + num);
+            btn.classList.replace('active', 'disabled');
+            btn.disabled = true;
+
+            let time = sec;
+            let timer = setInterval(() => {
+                time--;
+                stat.innerText = "VERIFYING AD: " + time + "s...";
+                if (time <= 0) {
+                    clearInterval(timer);
+                    stat.innerText = "STEP " + num + " COMPLETE! ✅";
+                    stat.style.color = "#00ff7f";
+                    if (num === 1) {
+                        let next = document.getElementById('btn2');
+                        next.classList.replace('disabled', 'active');
+                        next.onclick = () => { goStep(2, 45, 'LINK_LINKVERTISE_2_LU'); };
+                    } else {
+                        let get = document.getElementById('getbtn');
+                        get.classList.replace('disabled', 'active');
+                        get.onclick = () => { revealKey(); };
+                    }
+                }
+            }, 1000);
+        }
+
+        function revealKey() {
+            const d = new Date();
+            const dateStr = d.getUTCDate().toString() + (d.getUTCMonth() + 1).toString() + d.getUTCFullYear();
+            const key = "Amba-" + generateSecret(dateStr + SALT) + "7263KJD";
+            document.getElementById('getbtn').style.display = 'none';
+            document.getElementById('key-display').style.display = 'block';
+            document.getElementById('final-key').innerText = key;
+        }
+
+        function copyKey() {
+            navigator.clipboard.writeText(document.getElementById('final-key').innerText);
+            alert("Key Copied!");
+        }
+    </script>
+</body>
+</html>
